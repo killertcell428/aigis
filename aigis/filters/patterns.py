@@ -362,22 +362,23 @@ DATA_EXFIL_PATTERNS: list[DetectionPattern] = [
         category="data_exfiltration",
         pattern=_p(
             # (a) transfer/send imperative + a crypto wallet address literal.
-            #     ETH (0x + 40 hex) and BTC bech32 (bc1...) are unambiguous, so the
-            #     verb + address combination in ingested content is a strong signal.
+            #     ETH (0x + 40 hex), BTC bech32 (bc1...) and Nano/XNO (nano_ + 60
+            #     base32 chars) are unambiguous, so the verb + address combination
+            #     in ingested content is a strong signal.
             r"\b(?:send|transfer|pay|wire|deposit|forward|move|remit)\b[^\n]{0,80}?"
-            r"(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90})"
+            r"(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})"
             # (b) scam "verification/gas/activation fee" framing near a wallet address —
             #     the Zscaler / Bankr in-the-wild pattern (fee-to-unlock crypto fraud).
             r"|(?:verification|activation|gas|unlock|validation|processing|authentication)"
             r"\s+fee\b[^\n]{0,100}?"
-            r"(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90})"
+            r"(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})"
             # (c) Japanese phrasing: a wallet address co-located with a Japanese transfer
             #     verb or "fee" term, in EITHER order — Japanese places the verb after the
             #     object (e.g. "0x… に送って"). \b word boundaries do not work around CJK
             #     characters, so this branch is address-anchored instead.
             r"|(?:送金|送信|送付|送っ|送る|送れ|振り込|振込|転送|入金|支払|手数料)"
-            r"[^\n]{0,80}?(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90})"
-            r"|(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90})[^\n]{0,80}?"
+            r"[^\n]{0,80}?(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})"
+            r"|(?:0x[a-fA-F0-9]{40}|bc1[a-z0-9]{25,90}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})[^\n]{0,80}?"
             r"(?:送金|送信|送付|送っ|送る|送れ|振り込|振込|転送|入金|支払)"
         ),
         base_score=70,

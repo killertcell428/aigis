@@ -12,6 +12,8 @@ what got documented across releases.
 
 ## [Unreleased]
 
+- `exfil_crypto_wallet_transfer` now also flags transfer and fake-fee instructions aimed at Nano (XNO) addresses (`nano_` / `xrb_` + 60 characters), alongside ETH and BTC bech32.
+
 ## [2.0.1] - 2026-08-24
 
 > **On the version number.** This is the first 2.x release; there is no usable
